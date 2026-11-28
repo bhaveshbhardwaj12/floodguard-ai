@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroGuard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="badge-pill">LIVE METEOROLOGICAL RADAR</div>
+            <h1>Hydro<span>Guard</span> AI</h1>
+            <p>7-Day Hyper-Local Flash Flood & Soil Saturation Forecast</p>
+        </header>
+
+        <!-- Search Bar + GPS Geolocation Button -->
+        <div class="search-wrapper">
+            <div class="input-group">
+                <span class="search-icon">📍</span>
+                <input type="text" id="locationInput" placeholder="Search city or village..." onkeydown="if(event.key==='Enter') getWeatherData()">
+                <button type="button" class="gps-btn" onclick="getUserLocation()" title="Use My Current Location">
+                    current location
+                </button>
+                <button id="searchBtn" onclick="getWeatherData()">Analyze Risk</button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Scanning satellite precipitation & soil saturation...</p>
+        </div>
+
+        <!-- Results Dashboard -->
+        <div id="resultsSection" class="results-section hidden">
+            <div class="location-bar">
+                <h2 id="locationTitle">Forecast</h2>
+                <span id="coordsTag" class="coords-tag"></span>
+            </div>
+
+            <!-- Today's Spotlight Banner -->
+            <div id="todayHighlight" class="today-card">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- 7-Day Grid -->
+            <h3 class="section-subtitle">7-Day Risk Breakdown</h3>
+            <div id="forecastContainer" class="forecast-grid">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Interactive Chart Section -->
+            <div class="chart-panel">
+                <div class="chart-header">
+                    <h3>7-Day Rainfall & Flood Risk Trend</h3>
+                    <span>Precipitation (mm) vs. Probability (%)</span>
+                </div>
+                <div class="chart-canvas-wrapper">
+                    <canvas id="floodChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated SVG Wave Footer -->
+    <div id="waveFooter" class="wave-footer wave-low">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" class="wave-layer-1" />
+                <use xlink:href="#gentle-wave" x="48" y="3" class="wave-layer-2" />
+                <use xlink:href="#gentle-wave" x="48" y="5" class="wave-layer-3" />
+                <use xlink:href="#gentle-wave" x="48" y="7" class="wave-layer-4" />
+            </g>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
